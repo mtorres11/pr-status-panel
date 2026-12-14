@@ -210,5 +210,6 @@ describe("toView: status", () => {
     assert.equal(v.headOid, "abc");
     assert.equal(v.author, "ghost");
     assert.equal(v.baseRef, "main");
+    assert.equal(toView(rawPr({ headRefName: "feat/x" }), 1, OPTS).headRef, "feat/x");
   });
 });

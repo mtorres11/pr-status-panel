@@ -65,6 +65,7 @@ export function view(over: Partial<PrView> = {}): PrView {
     threads: { resolved: 0, total: 0, items: [] },
     approvals: { approved: 1, required: 1, changesRequested: 0, items: [], pendingOwnerTeams: [] },
     mergeable: "MERGEABLE",
+    headRef: "feature",
     baseRef: "main",
     canUpdateBranch: false,
     rerun: { failedRunIds: [], allRunIds: [], failedExternal: 0 },

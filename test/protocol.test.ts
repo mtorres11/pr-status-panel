@@ -32,6 +32,7 @@ describe("parseMessage", () => {
     assert.deepEqual(parseMessage({ type: "updateBranch", prId: "P", method: "rebase" }), { type: "updateBranch", prId: "P", method: "REBASE" });
     assert.deepEqual(parseMessage({ type: "updateBranch", prId: "P" }), { type: "updateBranch", prId: "P", method: "MERGE" });
     assert.deepEqual(parseMessage({ type: "copyUrl", prId: "P", which: "ticket" }), { type: "copyUrl", prId: "P", which: "ticket" });
+    assert.deepEqual(parseMessage({ type: "copyUrl", prId: "P", which: "branch" }), { type: "copyUrl", prId: "P", which: "branch" });
     assert.deepEqual(parseMessage({ type: "copyUrl", prId: "P", which: "x" }), { type: "copyUrl", prId: "P", which: "pr" });
     assert.deepEqual(parseMessage({ type: "configureJira", ticket: "AB-1" }), { type: "configureJira", ticket: "AB-1" });
   });

@@ -81,6 +81,8 @@ export interface PrView {
     pendingOwnerTeams: string[];
   };
   mergeable: string;
+  /** Head (source) branch name. */
+  headRef: string;
   /** Base branch name, e.g. "main". */
   baseRef: string;
   /** Head commit when last refreshed (guards the branch update). */
@@ -295,6 +297,7 @@ export function toView(pr: RawPullRequest, requiredApprovals: number, opts: Mode
     threads,
     approvals,
     mergeable: pr.mergeable,
+    headRef: pr.headRefName,
     baseRef: pr.baseRefName,
     headOid: pr.headRefOid,
     canUpdateBranch,

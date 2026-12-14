@@ -14,7 +14,7 @@ export type WebviewMessage =
   | { type: "ready" }
   | { type: "refresh" }
   | { type: "setState"; patch: Record<string, unknown> }
-  | { type: "copyUrl"; prId: string; which: "pr" | "ticket" }
+  | { type: "copyUrl"; prId: string; which: "pr" | "ticket" | "branch" }
   | { type: "copyLinks"; ids: string[]; group: CopyGroup; format: CopyFormat }
   | { type: "rerun"; prId: string; failedOnly: boolean }
   | { type: "updateBranch"; prId: string; method: "MERGE" | "REBASE" }
@@ -100,7 +100,7 @@ const PARSERS: { [K in MessageType]: (m: Raw) => MessageOf<K> | undefined } = {
   ready: bare("ready"),
   refresh: bare("refresh"),
   setState: (m) => ({ type: "setState", patch: asRecord(m.patch) }),
-  copyUrl: (m) => ({ type: "copyUrl", prId: text(m.prId), which: m.which === "ticket" ? "ticket" : "pr" }),
+  copyUrl: (m) => ({ type: "copyUrl", prId: text(m.prId), which: m.which === "ticket" || m.which === "branch" ? m.which : "pr" }),
   copyLinks: (m) => ({
     type: "copyLinks",
     ids: Array.isArray(m.ids) ? m.ids.filter((v): v is string => typeof v === "string") : [],

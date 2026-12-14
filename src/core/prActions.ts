@@ -36,9 +36,13 @@ const hasSafeLinks = (p: PrView) => isHttpsUrl(p.url) && (!p.ticketUrl || isHttp
 export class PrActions {
   constructor(private readonly deps: PrActionsDeps) {}
 
-  /** Copies one PR or ticket link. The URL comes from our own PR data, never from the webview message. */
-  async copyUrl(prId: string, which: "pr" | "ticket"): Promise<void> {
+  /** Copies one PR link, ticket link or head branch name. The value comes from our own PR data, never from the webview message. */
+  async copyUrl(prId: string, which: "pr" | "ticket" | "branch"): Promise<void> {
     const pr = this.deps.prs.find(prId);
+    if (which === "branch") {
+      if (pr?.headRef) await this.deps.ui.copy(pr.headRef, `Copied branch ${pr.headRef}`);
+      return;
+    }
     const url = which === "ticket" ? pr?.ticketUrl : pr?.url;
     if (!pr || !isHttpsUrl(url)) return;
     await this.deps.ui.copy(url, `Copied ${which === "ticket" ? `${pr.ticket} link` : `PR #${pr.number} link`}`);

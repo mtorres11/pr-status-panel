@@ -103,7 +103,7 @@
       : null;
   }
 
-  /** Small copy icon: the extension copies the URL from its own data; shows ✓ briefly. @param {PrView} pr @param {'pr' | 'ticket'} which @param {string} label */
+  /** Small copy icon: the extension copies the URL from its own data; shows ✓ briefly. @param {PrView} pr @param {'pr' | 'ticket' | 'branch'} which @param {string} label */
   function copyIcon(pr, which, label) {
     const btn = h('button', {
       class: 'copy-icon', title: `Copy ${label}`, 'aria-label': `Copy ${label}`,
@@ -306,6 +306,7 @@
         prMenu(pr)),
       h('div', { class: 'pr-row' }, link(`#${pr.number} ${pr.title} ↗`, pr.url, 'pr-link', pr.url), copyIcon(pr, 'pr', 'PR link')),
       h('div', { class: 'url muted' }, pr.url.replace(/^https?:\/\//, '')),
+      h('div', { class: 'branch-row' }, h('span', { class: 'branch muted', title: `${pr.headRef} → ${pr.baseRef}` }, `⎇ ${pr.headRef} → ${pr.baseRef}`), copyIcon(pr, 'branch', 'branch name')),
       boxes(pr, false),
       pr.mergeable === 'CONFLICTING' ? h('div', { class: 'warn' }, '⚠ Merge conflicts') : null,
       ownerWarning(pr),

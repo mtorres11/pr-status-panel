@@ -30,6 +30,14 @@ function setup(prs: PrView[], opts: { confirm?: boolean; prompt?: string; signed
 const ticketed = view({ id: "T", ticket: "AB-1", ticketUrl: "https://j/browse/AB-1" });
 
 describe("copy", () => {
+  test("copyUrl copies our own head branch name, never a value from the message", async () => {
+    const { actions, log } = setup([view({ id: "B", headRef: "abc-1-feature" }), view({ id: "E", headRef: "" })]);
+    await actions.copyUrl("B", "branch");
+    await actions.copyUrl("E", "branch");
+    await actions.copyUrl("nope", "branch");
+    assert.deepEqual(log, ["copy: abc-1-feature | Copied branch abc-1-feature"]);
+  });
+
   test("copyUrl copies our own PR or ticket link", async () => {
     const { actions, log } = setup([ticketed, view({ id: "X", url: "javascript:alert(1)" })]);
     await actions.copyUrl("T", "pr");
